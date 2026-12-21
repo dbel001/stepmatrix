@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.22)
 project(StepMatrix VERSION 0.2.0)
 
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
 include(FetchContent)
 FetchContent_Declare(JUCE
     GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
