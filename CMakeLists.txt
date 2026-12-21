@@ -19,6 +19,8 @@ juce_add_plugin(StepMatrix
     NEEDS_MIDI_OUTPUT FALSE
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
+juce_generate_juce_header(StepMatrix)
+
 target_sources(StepMatrix PRIVATE
     PluginProcessor.cpp
     PluginEditor.cpp)
@@ -34,5 +36,5 @@ target_link_libraries(StepMatrix
         juce::juce_dsp
     PUBLIC
         juce::juce_recommended_config_flags
-        juce::juce_recommended_lib_flags
-        juce::juce_recommended_warning_flags)
+        juce::juce_recommended_lto_flags
+        juce::juce_recommended_warning_flags)s
